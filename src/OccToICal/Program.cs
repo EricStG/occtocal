@@ -150,7 +150,7 @@ async IAsyncEnumerable<(Team Team, Game Game)> GetGamesAsync(League league, Http
             break;
         }
 
-        var time = TimeOnly.Parse(secondCol);
+        var time = TimeOnly.Parse(secondCol.Replace(".", "")); // handle both pm and p.m.
 
         var startTime = new DateTime(year, month, day, time.Hour, time.Minute, 0);
         startTime = TimeZoneInfo.ConvertTimeToUtc(startTime, localTimeZone);
